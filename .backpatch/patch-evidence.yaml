@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.49.0.1-backpatch-00001
+release: 1.49.0.1-backpatch-00002
 baseline: v1.49.0+backpatch.baseline
 fixes:
   - cve: CVE-2026-45292
@@ -11,12 +11,20 @@ fixes:
     artifacts:
       - io.opentelemetry:opentelemetry-api
       - io.opentelemetry:opentelemetry-extension-trace-propagators
-    note: New in this release; ported onto 1.49.0; fixed at 1.49.0.1-backpatch-00001 (backpatch-opentelemetry-java@d550644..0bf0d71).
+    note: Carried from 1.49.0.1-backpatch-00001; ported onto 1.49.0; fixed at 1.49.0.1-backpatch-00001 (backpatch-opentelemetry-java@d550644..0bf0d71).
+  - cve: CVE-2026-118259
+    upstream_fix_url: https://github.com/open-telemetry/opentelemetry-java/commit/cc4f5f22aed0d69369941cde8029e73507cf438f
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-118259
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-opentelemetry-java/commit/87f0887
+    basis: adapted
+    artifacts:
+      - io.opentelemetry:opentelemetry-api
+    note: New in this release; ported onto 1.49.0; fixed at 1.49.0.1-backpatch-00002 (backpatch-opentelemetry-java@87f0887).
 tests:
-  commit: 0bf0d713b3b722a483b0e62a3ca108e992e3e0ac
+  commit: 87f0887f45bdcd22a6fdc66ffcbe22d831cb9804
   command: ./gradlew --offline --no-daemon :api:all:test :extensions:trace-propagators:test --continue (the tag's Gradle wrapper 8.13; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper 8.13 of the repository
-  report: opentelemetry-api-1.49.0.1-backpatch-00001-tests.zip
-  report_sha256: 2a5957189a283f9a4892664b4170bf66c8628d01aaa33c3a11a76b9826e12cd5
+  report: opentelemetry-api-1.49.0.1-backpatch-00002-tests.zip
+  report_sha256: ca3305e4f7122e766b08a7e1d5f759a45fa5f52173dbca505ebdcdffc7c65007
   result: pass
-  note: 551 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
+  note: 574 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors.
